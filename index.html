@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일반일자리 — 넥스트파트너</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="dist/index.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="font-base text-neutral-900 bg-neutral-50 pb-16 md:pb-0">
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="np-header sticky top-0 z-50">
+  <div class="np-header-inner">
+    <a href="#" class="flex items-center gap-2 shrink-0">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L28.7 9.5V24.5L16 32L3.3 24.5V9.5L16 2Z" fill="#ff7f65"/>
+        <path d="M11 10h2.5l5 12H16l-1.2-3H10l-1.2 3H6.5L11 10Zm2.8 7-1.8-4.5L10.2 17h3.6Z" fill="white"/>
+      </svg>
+      <span class="text-xl font-bold text-neutral-900 tracking-tight">NextPartner</span>
+    </a>
+    <nav class="np-header-nav">
+      <a class="np-nav-link">서비스소개</a>
+      <div class="np-header-divider"></div>
+      <a class="np-nav-link-job active">일반일자리</a>
+      <a class="np-nav-link-job">추천일자리</a>
+      <a class="np-nav-link-job">공공일자리</a>
+    </nav>
+    <div class="np-header-actions">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-primary-100 overflow-hidden shrink-0">
+          <img src="https://i.pravatar.cc/32?img=12" alt="프로필" class="w-full h-full object-cover" />
+        </div>
+        <span class="text-base text-neutral-600">홍길동님</span>
+      </div>
+      <button class="flex items-center justify-center w-10 h-10 text-neutral-400 rounded-button hover:bg-neutral-50 hover:text-neutral-800 transition-colors" aria-label="로그아웃">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <!-- 모바일 햄버거 — 페이지에서 추가 -->
+    <button class="np-header-menu-btn" aria-label="메뉴">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE CONTENT
+══════════════════════════════════════════ -->
+<div class="w-full max-w-content mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8">
+
+  <!-- 페이지 헤더 -->
+  <div class="mb-6">
+    <!-- 브레드크럼 -->
+    <div class="flex items-center gap-1 text-sm text-neutral-400 mb-3">
+      <a href="#" class="hover:text-neutral-600 transition-colors cursor-pointer">홈</a>
+      <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+      <span class="text-neutral-800 font-medium">일반일자리</span>
+    </div>
+    <h1 class="text-2xl md:text-3xl font-bold text-neutral-900">일반일자리</h1>
+  </div>
+
+  <!-- 검색 영역 -->
+  <div class="relative mb-5" id="search-root">
+    <div class="np-search">
+      <i data-lucide="search" class="np-search-icon w-6 h-6"></i>
+      <input type="text" id="job-search-input" class="np-search-input" placeholder="직무, 회사명, 지역으로 검색" autocomplete="off" />
+      <button id="job-search-clear" class="np-search-clear" style="display:none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <button class="np-btn np-btn-primary np-btn-md shrink-0">검색</button>
+    </div>
+  </div>
+
+  <!-- 필터 영역 -->
+  <div class="bg-neutral-0 border border-neutral-200 rounded-card p-4 md:p-5 mb-6">
+
+    <!-- 상세 필터 드롭다운 -->
+    <div class="flex flex-wrap gap-2 items-center">
+      <!-- 지역 -->
+      <details class="np-dropdown" id="dd-region">
+        <summary class="np-btn np-btn-grey-stroke np-btn-md">
+          <i data-lucide="map-pin" style="width:16px;height:16px;"></i>
+          <span class="filter-label text-neutral-400">지역</span>
+          <i data-lucide="chevron-down" class="np-dropdown-chevron w-5 h-5"></i>
+        </summary>
+        <div class="np-dropdown-menu" style="min-width:160px;">
+          <div class="np-dropdown-item">전국</div>
+          <div class="np-dropdown-item selected">서울</div>
+          <div class="np-dropdown-item">경기도</div>
+          <div class="np-dropdown-item">인천</div>
+          <div class="np-dropdown-item">부산</div>
+          <div class="np-dropdown-item">대구</div>
+          <div class="np-dropdown-item">대전</div>
+          <div class="np-dropdown-item">광주</div>
+        </div>
+      </details>
+
+      <!-- 고용형태 -->
+      <details class="np-dropdown" id="dd-employment">
+        <summary class="np-btn np-btn-grey-stroke np-btn-md">
+          <span class="filter-label text-neutral-400">고용형태</span>
+          <i data-lucide="chevron-down" class="np-dropdown-chevron w-5 h-5"></i>
+        </summary>
+        <div class="np-dropdown-menu" style="min-width:180px;">
+          <div class="np-dropdown-item">전체</div>
+          <div class="np-dropdown-item">정규직</div>
+          <div class="np-dropdown-item">계약직</div>
+          <div class="np-dropdown-item">파트타임 · 아르바이트</div>
+          <div class="np-dropdown-item">프리랜서</div>
+        </div>
+      </details>
+
+      <!-- 경력 -->
+      <details class="np-dropdown" id="dd-career">
+        <summary class="np-btn np-btn-grey-stroke np-btn-md">
+          <span class="filter-label text-neutral-400">경력</span>
+          <i data-lucide="chevron-down" class="np-dropdown-chevron w-5 h-5"></i>
+        </summary>
+        <div class="np-dropdown-menu" style="min-width:160px;">
+          <div class="np-dropdown-item">전체</div>
+          <div class="np-dropdown-item">신입</div>
+          <div class="np-dropdown-item">경력직</div>
+          <div class="np-dropdown-item">신입·경력 무관</div>
+        </div>
+      </details>
+
+      <!-- 급여 -->
+      <details class="np-dropdown" id="dd-pay">
+        <summary class="np-btn np-btn-grey-stroke np-btn-md">
+          <span class="filter-label text-neutral-400">급여</span>
+          <i data-lucide="chevron-down" class="np-dropdown-chevron w-5 h-5"></i>
+        </summary>
+        <div class="np-dropdown-menu" style="min-width:180px;">
+          <div class="np-dropdown-item">전체</div>
+          <div class="np-dropdown-item">월 150만원 이상</div>
+          <div class="np-dropdown-item">월 200만원 이상</div>
+          <div class="np-dropdown-item">월 250만원 이상</div>
+          <div class="np-dropdown-item">월 300만원 이상</div>
+        </div>
+      </details>
+
+      <!-- 필터 초기화 -->
+      <button class="flex items-center gap-1 text-base text-neutral-400 hover:text-neutral-600 transition-colors cursor-pointer ml-1" id="filter-reset">
+        <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+        초기화
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 결과 헤더 (총 결과 수 + 정렬) -->
+  <div class="flex items-center justify-between mb-4">
+    <p class="text-base text-neutral-600">
+      총 <span class="font-bold text-neutral-900">248</span>건의 일반일자리
+    </p>
+    <details class="np-dropdown" id="dd-sort">
+      <summary class="np-btn np-btn-grey-stroke np-btn-md">
+        <i data-lucide="arrow-up-down" style="width:16px;height:16px;"></i>
+        <span class="filter-label">최신순</span>
+        <i data-lucide="chevron-down" class="np-dropdown-chevron w-5 h-5"></i>
+      </summary>
+      <div class="np-dropdown-menu" style="min-width:140px; right:0; left:auto;">
+        <div class="np-dropdown-item selected">최신순</div>
+        <div class="np-dropdown-item">마감임박순</div>
+        <div class="np-dropdown-item">급여 높은 순</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       JOB CARD GRID
+  ══════════════════════════════════════════ -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+
+    <!-- 카드 1 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">(주)이마트</span>
+          <span class="np-job-card-urgency">마감 26-05-20</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">이마트 성수점 매장 관리 및 고객 안내 직원</h3>
+      <p class="np-job-card-meta mb-1">서울 성동구 | 파트타임 | 주 4일</p>
+      <p class="np-job-card-pay mb-4">시급 10,030원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 2 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">강남물류센터</span>
+          <span class="np-job-card-urgency">마감 26-05-25</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">물류센터 상품 입출고 관리 및 재고 정리 담당자</h3>
+      <p class="np-job-card-meta mb-1">서울 강남구 | 계약직 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">월급 210만원 ~ 230만원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 3 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">한국전력공사</span>
+          <span class="np-job-card-urgency">마감 26-06-01</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">전기 설비 점검 및 유지보수 기술직 (경력 5년 이상)</h3>
+      <p class="np-job-card-meta mb-1">서울 강서구 | 정규직 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">연봉 3,500만원 ~ 4,200만원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 4 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">(주)롯데마트</span>
+          <span class="np-job-card-urgency">마감 26-05-28</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">롯데마트 송파점 식품 코너 관리 및 진열 담당</h3>
+      <p class="np-job-card-meta mb-1">서울 송파구 | 파트타임 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">시급 10,030원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 5 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">GS리테일</span>
+          <span class="np-job-card-urgency">마감 26-05-30</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">GS25 편의점 야간 아르바이트 (주 3일 이상)</h3>
+      <p class="np-job-card-meta mb-1">서울 마포구 | 파트타임 | 주 3일</p>
+      <p class="np-job-card-pay mb-4">시급 10,030원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 6 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">종로문화재단</span>
+          <span class="np-job-card-urgency">마감 26-06-10</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">종로구 평생학습관 컴퓨터 활용 교육 강사 모집</h3>
+      <p class="np-job-card-meta mb-1">서울 종로구 | 계약직 | 주 3일</p>
+      <p class="np-job-card-pay mb-4">시급 15,000원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 7 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">삼성래미안아파트</span>
+          <span class="np-job-card-urgency">마감 26-06-05</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">아파트 관리사무소 경비원 채용 (야간 포함)</h3>
+      <p class="np-job-card-meta mb-1">경기 수원시 | 정규직 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">월급 200만원 ~ 220만원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 8 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">CJ대한통운</span>
+          <span class="np-job-card-urgency">마감 26-05-22</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">택배 물류센터 분류 작업 아르바이트 (오전반)</h3>
+      <p class="np-job-card-meta mb-1">경기 부천시 | 파트타임 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">시급 11,500원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+    <!-- 카드 9 -->
+    <div class="np-job-card">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="np-job-card-company">(주)현대백화점</span>
+          <span class="np-job-card-urgency">마감 26-06-08</span>
+        </div>
+        <button class="flex items-center justify-center w-8 h-8 text-neutral-300 hover:text-primary-500 transition-colors cursor-pointer" aria-label="북마크">
+          <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <h3 class="np-job-card-title mb-3">현대백화점 무역센터점 고객 서비스 안내 직원</h3>
+      <p class="np-job-card-meta mb-1">서울 강남구 | 계약직 | 주 5일</p>
+      <p class="np-job-card-pay mb-4">월급 190만원 ~ 210만원</p>
+      <button class="np-btn np-btn-grey-stroke np-btn-sm w-full mt-auto">자세히 보기</button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PAGINATION — 데스크탑
+  ══════════════════════════════════════════ -->
+  <div class="hidden md:flex justify-center mb-8">
+    <nav class="np-pagination" aria-label="페이지 이동">
+      <button class="np-page-btn np-page-btn-disabled" disabled aria-label="이전">
+        <i data-lucide="chevron-left" class="w-[18px] h-[18px]"></i>
+      </button>
+      <button class="np-page-btn np-page-btn-active" aria-current="page">1</button>
+      <button class="np-page-btn">2</button>
+      <button class="np-page-btn">3</button>
+      <button class="np-page-btn">4</button>
+      <button class="np-page-btn">5</button>
+      <span class="np-page-btn border-transparent bg-transparent cursor-default hover:bg-transparent hover:text-neutral-600 text-neutral-400">…</span>
+      <button class="np-page-btn">28</button>
+      <button class="np-page-btn" aria-label="다음">
+        <i data-lucide="chevron-right" class="w-[18px] h-[18px]"></i>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PAGINATION — 모바일 -->
+  <div class="md:hidden bg-neutral-0 border border-neutral-200 rounded-card px-4 py-3 mb-8">
+    <nav class="np-pagination-mobile" aria-label="페이지 이동">
+      <button class="np-pagination-mobile-btn" disabled aria-label="이전 페이지">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        이전
+      </button>
+      <span class="np-pagination-mobile-indicator" aria-live="polite">1 / 28</span>
+      <button class="np-pagination-mobile-btn" aria-label="다음 페이지">
+        다음
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </nav>
+  </div>
+
+</div>
+<!-- /page content -->
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="np-footer">
+  <div class="np-footer-inner">
+    <!-- 왼쪽: 회사 정보 -->
+    <div class="flex flex-col justify-between gap-8 flex-1">
+      <div>
+        <p class="np-footer-tagline">중장년층을 위한 일자리 매칭 플랫폼</p>
+        <p class="np-footer-info">
+          주식회사 모리아타운 &nbsp;|&nbsp; 대표: 권오형 &nbsp;|&nbsp; 사업자등록번호: 215-86-89431<br/>
+          주소: 05854 서울특별시 송파구 법원로 114 (문정동) 비동 915호 &nbsp;|&nbsp; 전화:
+          <a href="tel:02-6713-7076" class="underline hover:text-neutral-900 transition-colors">02-6713-7076</a><br/>
+          직업정보제공사업 신고번호: 서울동부 제2026-11호
+        </p>
+        <p class="np-footer-info mt-3">© 2026 NextPartner. All rights reserved.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L28.7 9.5V24.5L16 32L3.3 24.5V9.5L16 2Z" fill="#ff7f65"/>
+          <path d="M11 10h2.5l5 12H16l-1.2-3H10l-1.2 3H6.5L11 10Zm2.8 7-1.8-4.5L10.2 17h3.6Z" fill="white"/>
+        </svg>
+        <div>
+          <p class="text-base font-bold text-neutral-900 leading-tight">NextPartner</p>
+          <p class="text-sm text-neutral-400 leading-tight">Senior Talent Marketplace</p>
+        </div>
+      </div>
+    </div>
+    <!-- 오른쪽: Support -->
+    <div class="shrink-0">
+      <p class="np-footer-section-title">Support</p>
+      <a class="np-footer-link">고객센터</a>
+      <a class="np-footer-link">회사소개</a>
+      <a class="np-footer-link">개인회원 이용약관</a>
+      <a class="np-footer-link">기업회원 이용약관</a>
+      <a class="np-footer-link">개인정보 처리방침</a>
+      <a class="np-footer-link">위치기반서비스</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     MOBILE BOTTOM NAVIGATION
+══════════════════════════════════════════ -->
+<nav class="np-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-50">
+  <div class="np-bottom-nav-item">
+    <i data-lucide="home" style="width:24px;height:24px;"></i>
+    <span class="np-bottom-nav-label">홈</span>
+  </div>
+  <div class="np-bottom-nav-item active">
+    <i data-lucide="briefcase" style="width:24px;height:24px;"></i>
+    <span class="np-bottom-nav-label">일자리</span>
+  </div>
+  <div class="np-bottom-nav-item">
+    <i data-lucide="file-pen-line" style="width:24px;height:24px;"></i>
+    <span class="np-bottom-nav-label">이력서 등록</span>
+  </div>
+  <div class="np-bottom-nav-item">
+    <i data-lucide="circle-user" style="width:24px;height:24px;"></i>
+    <span class="np-bottom-nav-label">내 계정</span>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script>
+// 드롭다운 항목 선택
+(function () {
+  function handleItemClick(e) {
+    var item = e.target.closest('.np-dropdown-item:not(.disabled)');
+    if (!item) return;
+    var dd = item.closest('details.np-dropdown');
+    if (!dd) return;
+    dd.querySelectorAll('.np-dropdown-item').forEach(function (i) {
+      i.classList.remove('selected');
+    });
+    item.classList.add('selected');
+    var label = dd.querySelector('.filter-label');
+    if (label) {
+      label.textContent = item.textContent.trim();
+      label.classList.remove('text-neutral-400');
+    }
+    dd.open = false;
+  }
+
+  function handleOutsideClick(e) {
+    if (!e.target.closest('details.np-dropdown')) {
+      document.querySelectorAll('details.np-dropdown[open]').forEach(function (dd) {
+        dd.open = false;
+      });
+    }
+  }
+
+  document.addEventListener('click', handleItemClick);
+  document.addEventListener('click', handleOutsideClick);
+})();
+
+// 필터 초기화
+(function () {
+  var btn = document.getElementById('filter-reset');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    // 드롭다운 초기화
+    ['dd-region', 'dd-employment', 'dd-career', 'dd-pay'].forEach(function (id) {
+      var dd = document.getElementById(id);
+      if (!dd) return;
+      dd.querySelectorAll('.np-dropdown-item').forEach(function (i) {
+        i.classList.remove('selected');
+      });
+      var label = dd.querySelector('.filter-label');
+      if (label) {
+        var original = { 'dd-region': '지역', 'dd-employment': '고용형태', 'dd-career': '경력', 'dd-pay': '급여' };
+        label.textContent = original[id];
+        label.classList.add('text-neutral-400');
+      }
+      dd.open = false;
+    });
+  });
+})();
+
+// 검색창 클리어 버튼
+(function () {
+  var input = document.getElementById('job-search-input');
+  var clearBtn = document.getElementById('job-search-clear');
+  if (!input || !clearBtn) return;
+  input.addEventListener('input', function () {
+    clearBtn.style.display = input.value ? 'block' : 'none';
+  });
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    clearBtn.style.display = 'none';
+    input.focus();
+  });
+})();
+</script>
+
+<script>
+  lucide.createIcons({ nameAttr: 'data-lucide' });
+</script>
+
+</body>
+</html>
